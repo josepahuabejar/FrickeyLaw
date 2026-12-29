@@ -1,0 +1,20 @@
+{
+  "name": "frickey-law",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/besley": "^6.0.0",
+    "@fontsource-variable/public-sans": "^6.0.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "three": "^0.188.0"
+  }
+}
