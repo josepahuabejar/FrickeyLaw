@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
+import { tags, menu, contactForm } from './common.js';
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const es = document.documentElement.lang === 'es';
@@ -31,7 +32,7 @@ function opening() {
   if (reduce) return;
   const h1 = SplitText.create('#open h1', { type: 'lines', mask: 'lines' });
   gsap.from(h1.lines, { yPercent: 110, duration: 1.1, stagger: .1, ease: 'power4.out', delay: .3 });
-  gsap.from('.open__lead, .what-h > p, .what-h button', { autoAlpha: 0, y: 18, duration: .7, stagger: .06, delay: .75, ease: 'power2.out', clearProps: 'all' });
+  gsap.from('.open__lead, .open__copy > .btns, .what-h > p, .what-h button', { autoAlpha: 0, y: 18, duration: .7, stagger: .06, delay: .75, ease: 'power2.out', clearProps: 'all' });
   gsap.from('.awards li', { autoAlpha: 0, y: 30, duration: .7, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: '.awards ul', start: 'top 88%', once: true } });
   // scrolling pushes gently in on the skyline
   if (innerWidth > 760) gsap.to(city, { scale: 1.22, yPercent: 14, ease: 'none', scrollTrigger: { trigger: box, start: 'top top', end: 'bottom top', scrub: true } });
@@ -101,7 +102,8 @@ function page() {
   const img = $('.portrait img'); const lost = () => $('.mike').classList.add('no-photo');
   img.addEventListener('error', lost); if (img.complete && !img.naturalWidth) lost();
 
-  const m = $('.menu'); $$('a', m).forEach(a => a.addEventListener('click', () => m.removeAttribute('open')));
+  menu(); contactForm();
+  $('.onward a').addEventListener('click', () => $('#path').focus({ preventScroll: true }));
   const head = $('.head');
   const past = () => { head.classList.toggle('solid', scrollY > innerHeight * .35); $('.bar').classList.toggle('on', scrollY > innerHeight * .5); };
   addEventListener('scroll', past, { passive: true }); past();
@@ -120,10 +122,10 @@ function page() {
   // office hours, in Raleigh time
   const part = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(p => [p.type, p.value]));
   const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(part.weekday), mins = part.hour * 60 + +part.minute, work = day > 0 && day < 6;
-  if (!work || mins < 510 || mins >= 1080) {
-    const today = work && mins < 510, next = day === 5 || day === 6 || day === 0 ? (es ? 'el lunes' : 'Monday') : (es ? 'mañana' : 'tomorrow');
+  if (!work || mins < 540 || mins >= 1020) {
+    const today = work && mins < 540, next = day === 5 || day === 6 || day === 0 ? (es ? 'el lunes' : 'Monday') : (es ? 'mañana' : 'tomorrow');
     const when = today ? (es ? 'hoy' : 'today') : next, n = $('.closed');
-    n.innerHTML = es ? `La oficina está cerrada ahora. Abre ${when} a las 8:30 am. <a href="#contact">Envíe una solicitud</a>` : `The office is closed right now. It opens ${when} at 8:30 am. <a href="#contact">Send a request</a>`;
+    n.innerHTML = es ? `La oficina está cerrada ahora. Abre ${when} a las 9 am. <a href="#contact">Envíe una solicitud</a>` : `The office is closed right now. It opens ${when} at 9 am. <a href="#contact">Send a request</a>`;
     n.hidden = false;
   }
 
@@ -145,21 +147,9 @@ function page() {
 
   // choosing a charge fills the request
   $$('.row[data-v]').forEach(r => $('button', r).addEventListener('click', () => ask(r.dataset.v)));
-  const form = $('#ask');
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const send = $('button', form), show = id => { $$('.said').forEach(p => { p.hidden = p.id !== id; }); $('#' + id).focus(); };
-    if (form.action.endsWith('YOUR_FORM_ID')) return show('said');   // not connected yet
-    send.disabled = true;
-    try {
-      const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      show(r.ok ? 'sent' : 'failed'); if (r.ok) form.reset();
-    } catch { show('failed'); }
-    send.disabled = false;
-  });
 
   if (reduce) return;
-  lenis = new Lenis({ lerp: .12, anchors: { offset: -64 } });
+  lenis = new Lenis({ lerp: .12, anchors: true });
   lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
   ScrollTrigger.create({ trigger: '.ratio', start: 'top 75%', once: true, onEnter: () => gsap.from('.ratio__grid i', { scale: 0, duration: .5, stagger: { each: .003, from: 'random' }, ease: 'back.out(2)' }) });
   gsap.from('.card-wrap', { rotateX: 38, y: 90, ease: 'none', scrollTrigger: { trigger: '.rights', start: 'top 85%', end: 'top 15%', scrub: .5 } });
@@ -170,6 +160,7 @@ function page() {
   }
   gsap.from('.foot__mark b', { y: i => i ? 0 : -260, rotation: i => i ? 0 : -50, ease: 'bounce.out', duration: 1.3, scrollTrigger: { trigger: '.foot__mark', start: 'top 92%' } });
 }
+tags();
 film();
 page();
 document.fonts.ready.then(() => {

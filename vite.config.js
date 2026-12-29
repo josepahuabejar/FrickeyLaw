@@ -1,5 +1,8 @@
 import { defineConfig } from 'vite';
+import { site, inputs } from './layout/site.js';
 
 export default defineConfig({
-  build: { rollupOptions: { input: ['index.html', 'es/index.html', '404.html'] } },
+  appType: 'mpa',
+  plugins: [site()],
+  build: { rollupOptions: { input: inputs() } },
 });

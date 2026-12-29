@@ -1,12 +1,49 @@
 {
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/dmv-hearings/",
+      "destination": "/traffic-lawyer-raleigh-nc/dmv-hearing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you-footer/",
+      "destination": "/contact/thank-you/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/(.*)",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/traffic-lawyer-raleigh-nc/save-money-traffic-tickets-hire-skilled-attorney/",
+      "destination": "/traffic-lawyer-raleigh-nc/",
+      "statusCode": 301
+    },
+    {
+      "source": "/traffic-lawyer-raleigh-nc/dwi-dui/raleigh-dui-laws-regulations/",
+      "destination": "/traffic-lawyer-raleigh-nc/dwi-dui/",
+      "statusCode": 301
+    },
+    {
+      "source": "/raleigh-personal-injury-lawyer/attorney-car-accidents/",
+      "destination": "/raleigh-personal-injury-lawyer/car-accident-attorney-raleigh-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.gstatic.com/wcm/ https://www.gstatic.com/call-tracking/; style-src 'self'; img-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://google.com https://*.google-analytics.com https://ad.doubleclick.net; font-src 'self'; media-src 'self'; connect-src 'self' https://formspree.io https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://google.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://ad.doubleclick.net https://stats.g.doubleclick.net; frame-src https://www.googletagmanager.com; form-action https://formspree.io; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "Strict-Transport-Security",
